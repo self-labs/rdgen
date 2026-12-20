@@ -2,6 +2,7 @@ services:
   rdgen:
     build: .
     image: rdgen:local
+    pull_policy: build
     container_name: rdgen
     restart: unless-stopped
     security_opt:
@@ -16,7 +17,7 @@ services:
       GENURL: ${RDGEN_GENURL:-https://rdgen.selflabs.org}
       PROTOCOL: ${RDGEN_PROTOCOL:-https}
       ZIP_PASSWORD: ${RDGEN_ZIP_PASSWORD:?defina RDGEN_ZIP_PASSWORD}
-      SH_SECRET: ""
+      SH_SECRET: "${RDGEN_SH_SECRET:-disabled-no-selfhosted-runner}"
     volumes:
       - /srv/rdgen/db.sqlite3:/opt/rdgen/db.sqlite3
       - /srv/rdgen/exe:/opt/rdgen/exe
