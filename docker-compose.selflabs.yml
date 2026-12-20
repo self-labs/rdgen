@@ -1,0 +1,37 @@
+services:
+  rdgen:
+    build: .
+    image: rdgen:local
+    pull_policy: build
+    container_name: rdgen
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+      SECRET_KEY: ${RDGEN_SECRET_KEY:?defina RDGEN_SECRET_KEY}
+      GHUSER: ${RDGEN_GHUSER:-self-labs}
+      REPONAME: ${RDGEN_REPONAME:-rdgen}
+      GHBRANCH: ${RDGEN_GHBRANCH:-master}
+      GHBEARER: ${RDGEN_GHBEARER:?defina RDGEN_GHBEARER}
+      GENURL: ${RDGEN_GENURL:-https://rdgen.selflabs.org}
+      PROTOCOL: ${RDGEN_PROTOCOL:-https}
+      ZIP_PASSWORD: ${RDGEN_ZIP_PASSWORD:?defina RDGEN_ZIP_PASSWORD}
+      SH_SECRET: ""
+    volumes:
+      - /srv/rdgen/exe:/opt/rdgen/exe
+      - /srv/rdgen/png:/opt/rdgen/png
+      - /srv/rdgen/temp_zips:/opt/rdgen/temp_zips
+      - /etc/localtime:/etc/localtime:ro
+    networks:
+      - caddy-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  caddy-net:
+    name: caddy-net
+    external: true
